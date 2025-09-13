@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piedra Papel y Tijera</title>
+  </head>
+
+  <body>
+    <h1>Piedra Papel y Tijera</h1>
+
+    <script>
+      // Esta etiqueta permite ingrsar javascrip en html
+
+      function aleatorio(min, max) {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      }
+
+      // Math.floor(...)Esto redondea hacia abajo el número decimal para obtener un entero.
+      //- Math.random(): genera un decimal entre 0 y casi 1.
+      // - (max - min + 1): define el rango total, incluyendo el máximo.
+      //- + min: asegura que comience desde el valor mínimo.//- Math.floor(): redondea hacia abajo para obtener un número entero.
+      //Resultado: número entero aleatorio entre min y max (incluidos).
+      //function: palabra clave para declarar una función. siempre va arriba
+      //return: es lo que devuelve la función (el jugo listo).
+
+      // 1 Piedra, 2 Papel, 3 Tijera
+      let jugador = 0;
+      let pc = aleatorio(1, 3);
+
+      //La palabra clave let en JavaScript se utiliza para declarar variables con alcance de bloque (block scope), es decir, solo existen dentro del bloque { } donde se crean (como funciones, bucles o condicionales). Reemplaza a var en muchos casos porque let es más predecible y seguro.
+
+      jugador = prompt("Elige 1 para Piedra, 2 para Papel, 3 para Tijera,");
+
+      //El método prompt() en JavaScript sirve para mostrar un cuadro de diálogo que solicita al usuario que ingrese un dato, y devuelve ese dato como texto (tipo string).
+
+      if (jugador == 1) {
+        //el == es para comparar, = es de asignacion
+        alert("Elejiste Piedra 🪨");
+      } else if (jugador == 2) {
+        alert("Elejiste Papel 📰");
+      } else if (jugador == 3) {
+        alert("Elejiste Tijera ✂️");
+      } else {
+        alert("Elejiste Perder ☠️");
+      }
+
+      //if: significa "si". Se usa para ejecutar algo solo si se cumple una condición.
+
+      // else: significa "si no". Se usa para ejecutar algo cuando la condición no se cumple.
+
+      // else if significa: “si no se cumplió lo anterior, entonces prueba esta otra condición”.Se usa cuando tienes más de dos opciones posibles.
+
+      if (pc == 1) {
+        alert("PC Elije 🪨");
+      } else if (pc == 2) {
+        alert("PC Elije 📰");
+      } else if (pc == 3) {
+        1;
+        alert("PC Elije ✂️");
+      }
+
+      // Estas condicionales es para que se muestre que elijio el PC
+
+      if (pc == jugador) {
+        alert("Empate");
+      } else if (jugador == 1 && pc == 3) {
+        alert("Ganaste😃");
+      }
+      // El doble anpersan && es para que dos cosas se comparen al mismo tiempo
+      else if (jugador == 2 && pc == 1) {
+        alert("Ganaste😃");
+      } else if (jugador == 3 && pc == 2) {
+        alert("Ganaste😃");
+      } else {
+        alert("Perdiste😥");
+      }
+    </script>
+  </body>
+</html>
